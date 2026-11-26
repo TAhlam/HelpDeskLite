@@ -1,13 +1,11 @@
 package fr.estiam.helpdesklite.model
 
 object TicketRules {
-    fun canTransition(from: Status, to: Status): Boolean {
-        // TODO Exercise 2: Implement the status transition policy.
-        return false
-    }
+    fun canTransition(from: Status, to: Status): Boolean =
+        (from == Status.OPEN && to == Status.IN_PROGRESS) ||
+            (from == Status.IN_PROGRESS && to == Status.RESOLVED)
 
-    fun sortByPriority(tickets: List<SupportTicket>): List<SupportTicket> {
-        // TODO Exercise 2: Order the catalogue and handle equal priorities consistently.
-        return tickets
-    }
+    // Priority is declared LOW, MEDIUM, HIGH; sortedByDescending is stable and returns a new list.
+    fun sortByPriority(tickets: List<SupportTicket>): List<SupportTicket> =
+        tickets.sortedByDescending { it.priority.ordinal }
 }
